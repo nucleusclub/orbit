@@ -1202,3 +1202,64 @@ In Association with **ICBS Department**
 **St Joseph Engineering College, Mangaluru**
 
 </div>
+
+---
+
+## Project: Image Authenticity Checker
+
+Signs images and later checks them. A check returns one of four verdicts: Verified, Modified, Mismatch or Unknown.
+
+## Install
+
+    python -m venv venv
+    venv\Scripts\activate
+    pip install -r requirements.txt
+
+## Run the tests
+
+    python tests/run_tests.py
+    python tests/run_extra_tests.py
+    python tests/run_failures.py
+
+Results are saved in the `results` folder.
+
+## Fingerprint (pHash)
+
+Each image gets a perceptual hash. Two hashes are compared by Hamming distance. A distance of 10 or less counts as a match (threshold = 10).
+
+## Results: common edits (10 photos)
+
+| Edit | Matched | Result |
+|---|---|---|
+| JPEG quality 60 | 10 of 10 | Survives |
+| Resize 50% | 10 of 10 | Survives |
+| Screenshot-style (resize + JPEG) | 10 of 10 | Survives |
+| Crop 40% | 0 of 10 | Fails |
+
+## Failure cases
+
+| Edit | Avg distance | Matched | Result |
+|---|---|---|---|
+| Crop 70% | 31.4 | 0 of 10 | Fails |
+| Rotate 90 | 31.6 | 0 of 10 | Fails |
+| Rotate 15 | 29.0 | 0 of 10 | Fails |
+| Flip left-right | 31.0 | 0 of 10 | Fails |
+| Resize 10% | 0.2 | 10 of 10 | Survives |
+| Blur | 0.0 | 10 of 10 | Survives |
+| Grayscale | 0.0 | 10 of 10 | Survives |
+| Brightness +60% | 5.2 | 9 of 10 | Survives |
+| JPEG quality 10 | 2.0 | 10 of 10 | Survives |
+
+Why it fails: pHash describes the overall layout of the whole image. Crop, rotate and flip change that layout.
+
+## Other tests
+
+- Unknown image: 10 of 10 unregistered images correctly returned Unknown.
+- Forgery: a pasted patch of 1/4 width and height was missed for 7 of 10 images. A patch of 1/2 was missed for 1 of 10.
+
+## What this does not prove
+
+- A matching fingerprint does not prove an image is authentic. Small edits can go unnoticed.
+- Unknown does not mean fake. It only means the image is not registered.
+- It cannot tell who took the photo or whether the scene was real.
+

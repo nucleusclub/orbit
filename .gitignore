@@ -1,0 +1,4 @@
+venv/
+__pycache__/
+registry.json
+results/test_registry.json

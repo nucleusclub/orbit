@@ -1,0 +1,10 @@
+edit,avg_distance,matched_of_10,right_original_of_10,result
+crop 70%,31.4,0,0,Fails
+rotate 90,31.6,0,0,Fails
+rotate 15,29.0,0,0,Fails
+flip left-right,31.0,0,0,Fails
+resize 10%,0.2,10,10,Survives
+blur,0.0,10,10,Survives
+grayscale,0.0,10,10,Survives
+brightness +60%,5.2,9,9,Survives
+jpeg quality 10,2.0,10,10,Survives
