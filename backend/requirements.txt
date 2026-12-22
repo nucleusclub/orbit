@@ -7,4 +7,4 @@ pillow
 numpy
 opencv-python
 python-multipart
-ImageHash
+ImageHashpytesseract
