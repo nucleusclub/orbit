@@ -1,5 +1,3 @@
-
-
 cryptography
 fastapi
 uvicorn
@@ -7,4 +5,5 @@ pillow
 numpy
 opencv-python
 python-multipart
-ImageHashpytesseract
+ImageHash
+pytesseract
