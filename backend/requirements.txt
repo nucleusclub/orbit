@@ -1,0 +1,10 @@
+
+
+cryptography
+fastapi
+uvicorn
+pillow
+numpy
+opencv-python
+python-multipart
+ImageHash

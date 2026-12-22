@@ -1,0 +1,11 @@
+# Local runtime data and secrets (never commit)
+.venv/
+venv/
+__pycache__/
+*.pyc
+keys/
+uploads/
+*.db
+*.pem
+*.key
+.env
